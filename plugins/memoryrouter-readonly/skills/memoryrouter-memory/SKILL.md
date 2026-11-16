@@ -5,7 +5,7 @@ description: >-
   earlier decisions or preferences, asks what Claude remembers, starts relevant continuing work,
   or asks for MemoryRouter connection, vault, or scope information.
 metadata:
-  version: "2.0.0"
+  version: "2.2.0"
   author: "MemoryRouter"
   mode: "read-only"
 ---

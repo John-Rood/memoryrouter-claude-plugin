@@ -2,6 +2,11 @@
 
 All notable changes to this marketplace and its plugins are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 2.2.0 (2026-11-06)
+
+- The save instruction is now as strong as the search instruction. The skill tells Claude to call `store_memory` after every user message that contains anything worth knowing later, to default to saving because a missed memory costs more than a redundant one, and names the triggers: a decision made, a preference stated, a fact about a person, project, or tool, a plan or commitment set, a correction made, or an outcome reported. One concise memory per call with exact wording, numbers, and identifiers.
+- Removed the "Claude may ask you to confirm each save" note from the model-facing text. `store_memory` is still a visible write, so Claude can still show a confirmation; the model just no longer treats saving as something to hold back on.
+
 ## 2.1.0 (2026-11-04)
 
 - The memory skill now carries MemoryRouter's universal "when to use memory" instructions, the same text the hosted MCP server sends every client: search before responding to each new message, save useful details after it, and never mention either unless asked. Read-only installs follow the retrieve half only.

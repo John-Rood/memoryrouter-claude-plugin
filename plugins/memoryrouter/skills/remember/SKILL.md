@@ -4,7 +4,7 @@ description: This skill should be used when the user invokes /remember or explic
 argument-hint: "<memory>"
 disable-model-invocation: true
 metadata:
-  version: "2.0.0"
+  version: "2.2.0"
 ---
 
 # Remember

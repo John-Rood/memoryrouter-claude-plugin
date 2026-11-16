@@ -6,7 +6,7 @@ description: >-
   continuing work, or asks for MemoryRouter status, vault, or scope information. It also tells Claude
   to search memory before responding to each new message and save useful details after it.
 metadata:
-  version: "2.0.0"
+  version: "2.2.0"
   author: "MemoryRouter"
 ---
 
@@ -35,8 +35,9 @@ Preserve exact wording, numbers, identifiers, and context when precision matters
 ### How this maps to this plugin
 
 - Retrieve with `search_memories` (`search` is a compatibility alias). Searching all tiers means omitting `tiers` and `importance`; higher-level reflections are `tiers: [3]`, `inspect_memory` shows the memories underneath one, and `date_search_memories` covers time windows. Scope rules in section 3 still apply.
-- Save with `store_memory`, one concise memory per call, inside the active scope from section 1. There is no update tool: to supersede outdated information, save the corrected fact and say what it replaces.
-- Claude may ask the user to confirm each save; respect that confirmation. If the user asks what was searched or saved, answer truthfully.
+- Save with `store_memory` after every user message that contains anything worth knowing later, even if the user does not say “remember this”. Default to saving: a missed memory costs far more than a redundant one. Each of these is a trigger on its own: a decision made, a preference stated, a fact about a person, project, company, or tool, a plan or commitment set, a correction made, or progress or an outcome reported. One concise, self-contained memory per call, inside the active scope from section 1, with the exact wording, numbers, dates, names, and identifiers the user gave; several facts in one message mean several calls. Record what the user said, not your inference.
+- There is no update tool: to supersede outdated information, save the corrected fact and say what it replaces.
+- If the user asks what was searched or saved, answer truthfully.
 
 ## Primary first-run proof
 

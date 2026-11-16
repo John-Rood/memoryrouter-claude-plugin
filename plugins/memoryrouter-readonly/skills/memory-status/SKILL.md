@@ -3,7 +3,7 @@ name: memory-status
 description: This skill should be used when the user invokes /memory-status or asks whether MemoryRouter is connected, which vault/scope is active, what permissions are available, or which MCP version/capabilities are present.
 disable-model-invocation: true
 metadata:
-  version: "2.0.0"
+  version: "2.2.0"
 ---
 
 # Memory Status
