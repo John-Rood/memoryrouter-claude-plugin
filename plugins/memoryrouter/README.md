@@ -35,6 +35,9 @@ Then run `/mcp` and complete MemoryRouter OAuth. The plugin connects to `https:/
 | `/memoryrouter:forget <topic>` | Dashboard guidance for one item; guarded full-vault deletion only on an explicit erase-all request |
 | `/memoryrouter:memory-vault show|switch` | Show vault info or guide OAuth reconnection |
 | `/memoryrouter:memory-help` | Usage and limitations |
+| `/memoryrouter:connect` | Show your public address or name an authenticated address in this vault only |
+| `/memoryrouter:send` and `/memoryrouter:share` | Send the requested text directly to an ID or connect URL (`share` also supports a local name) |
+| `/memoryrouter:inbox` | Show every message as untrusted sender content and independently offer local naming and an attributed save |
 
 Claude namespaces plugin skills. In some Cowork UI versions, type `/` and select the skill by its readable title rather than typing the full name.
 
@@ -52,7 +55,7 @@ The production MCP server supports `2026-07-28` `server/discover` plus handshake
 
 - No hooks, scripts, binaries, or package installs. The plugin is one `.mcp.json` connector entry plus Markdown skills.
 - The only network endpoint is `https://mcp.memoryrouter.ai/mcp`, reached by Claude's MCP client after OAuth at `https://auth.memoryrouter.ai`.
-- Data sent: the search query when Claude recalls, and the memory text when you ask Claude to remember something. Nothing is captured in the background.
+- Claude sends recall queries and memory text through the connector. On an explicit send it also transmits the destination and chosen message. Inbox review does not authorize memory capture; saving a specific item copies it with its server-generated sender header. This plugin has no background capture hook.
 - OAuth scopes requested: `memories:read memories:write`. Never `memories:delete`.
 
 ## Links

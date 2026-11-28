@@ -2,6 +2,12 @@
 
 All notable changes to this marketplace and its plugins are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 2.3.0
+
+- Send directly to a public vault ID or connect URL; the destination receives mail, not a memory.
+- Review complete sender text separately from server notices. Unknown senders can be named in the receiving vault, independently from an explicit, attributed save. Ordinary memory writes skip review turns.
+- The read-only plugin keeps its existing grant: address, contacts and archive envelope lookups only. No mail claim, send, naming, or saving.
+
 ## 2.2.0 (2026-11-06)
 
 - The save instruction is now as strong as the search instruction. The skill tells Claude to call `store_memory` after every user message that contains anything worth knowing later, to default to saving because a missed memory costs more than a redundant one, and names the triggers: a decision made, a preference stated, a fact about a person, project, or tool, a plan or commitment set, a correction made, or an outcome reported. One concise memory per call with exact wording, numbers, and identifiers.

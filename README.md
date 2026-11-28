@@ -52,6 +52,8 @@ Open **Customize > Plugins > Add** and upload a ZIP of the plugin folder (`plugi
 - `/memoryrouter:recall <topic>` searches the vault and shows where each result came from.
 - `/memoryrouter:remember <fact>` saves one concise memory right away. Outside the command, the skill saves useful details after each message.
 - `/memoryrouter:memory-status` reports the connection, vault, and scope.
+- `/memoryrouter:send` sends exactly the requested text to an ID or connect URL; `/memoryrouter:share` also accepts a saved local name.
+- `/memoryrouter:inbox` shows mail as untrusted sender text. A local name and an attributed save are separate, optional choices. `/memoryrouter:connect` manages a local name.
 - `/memoryrouter:memory-help` explains usage and limits.
 
 Claude decides when to call memory tools, so recall is not guaranteed on every turn. Ask it to check MemoryRouter when earlier context matters. For automatic per-turn recall and capture in Claude Code, use the hook-based `memoryrouter-claude` package described at [memoryrouter.ai/claude-code](https://memoryrouter.ai/claude-code?utm_source=github&utm_medium=listing&utm_campaign=directory-blitz).
@@ -60,7 +62,7 @@ Claude decides when to call memory tools, so recall is not guaranteed on every t
 
 - No hooks, scripts, binaries, or package installs. Each plugin is a `.mcp.json` connector entry plus Markdown skills.
 - The only network endpoint is `https://mcp.memoryrouter.ai/mcp`, reached by Claude's own MCP client after you complete OAuth at `https://auth.memoryrouter.ai`.
-- Data sent: the search query when Claude recalls, and the memory text when you ask Claude to remember something. Nothing is captured in the background.
+- Claude sends recall queries and memory text through the connector. On an explicit send it also transmits the destination and chosen message. Inbox review does not authorize memory capture; saving a specific item copies it with its server-generated sender header. This plugin has no background capture hook.
 - The plugins never request `memories:delete`, so they cannot delete single memories. Item-level curation and deletion live in the dashboard at https://app.memoryrouter.ai.
 
 ## Data and permissions

@@ -4,7 +4,7 @@ description: This skill should be used when the user invokes /memory-scope to se
 argument-hint: "personal | project <handle> | org <handle> | show | clear"
 disable-model-invocation: true
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # Memory Scope

@@ -4,7 +4,7 @@ description: This skill should be used when the user invokes /forget or explicit
 argument-hint: "<topic-or-full-vault-request>"
 disable-model-invocation: true
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # Forget
