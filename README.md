@@ -50,13 +50,14 @@ Claude decides when to call memory tools, so recall is not guaranteed on every t
 ## What the plugin runs, sends, and fetches
 
 - No hooks, scripts, binaries, or package installs. The plugin is a `.mcp.json` connector entry plus Markdown skills.
-- The only network endpoint is `https://mcp.memoryrouter.ai/mcp`, reached by Claude's own MCP client after you complete OAuth at `https://auth.memoryrouter.ai`.
-- Claude sends recall queries and memory text through the connector. On an explicit send it also transmits the destination address and the chosen message. Inbox review does not authorize memory capture; saving a specific item copies it with its server-generated sender header. This plugin has no background capture hook.
+- Network endpoints: `https://mcp.memoryrouter.ai/mcp`, reached by Claude's own MCP client after you complete OAuth at `https://auth.memoryrouter.ai`.
+- What leaves Claude: a recall sends your search query, a save sends the memory text, and an explicit send transmits the message plus the destination address you named. Opening your inbox sends nothing back until you choose to save an item.
+- Saving is model-directed. The bundled skill instructs Claude to save useful details after each message, so Claude will often save things you did not explicitly ask it to remember. Every save is a visible tool call and can be reviewed. This plugin has no background capture hook and uploads no transcript.
 - The plugin never requests `memories:delete`, so it cannot delete single memories. Item-level curation and deletion live in the dashboard at https://app.memoryrouter.ai.
 
 ## Data and permissions
 
-Memories are stored in your MemoryRouter vault and are only reachable with a token you grant through OAuth. You can revoke the grant from Claude (**Customize > Connectors**) or from your MemoryRouter account. Privacy policy: https://memoryrouter.ai/privacy. Terms: https://memoryrouter.ai/terms.
+Memories are stored on MemoryRouter's servers in your vault. Claude reaches them only through the OAuth grant you approve, which you can revoke from Claude (**Customize > Connectors**) or from your MemoryRouter account. Anyone who knows your MemoryRouter address can deliver a message to your inbox without your approval; inbox items are shown to Claude as untrusted sender content and are saved to memory only if you ask. Memories are kept until you delete them, and the dashboard at https://app.memoryrouter.ai is where you review and remove them. Privacy policy: https://memoryrouter.ai/privacy. Terms: https://memoryrouter.ai/terms.
 
 ## Pricing
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.3
+
+- Corrected the data-handling disclosure after an Anthropic directory policy check refused 2.4.2 for a safety or privacy claim the tools contradict. The listing now states that Claude saves useful conversation details automatically under the skill's direction, that memory text and recall queries go to MemoryRouter's servers, that memories are stored there until deleted, and that anyone holding the address can deliver to the inbox.
+- Removed wording that implied saving is always user-triggered, and the claim that memories are only reachable with an OAuth token, which the inbox delivery path contradicts.
+- No behavior change: same tools, same scopes, same skill instructions.
+
 ## 2.4.1
 
 - Listing copy now matches MemoryRouter's plugin format across hosts: "One memory for every AI." with the shared description, example prompts, and capabilities.
