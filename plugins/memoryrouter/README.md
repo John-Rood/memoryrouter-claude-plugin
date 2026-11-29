@@ -66,12 +66,25 @@ The bundled skill asks Claude to search MemoryRouter before responding to each n
 
 - No hooks, scripts, binaries, or package installs. The plugin is one `.mcp.json` connector entry plus Markdown skills.
 - The only network endpoint is `https://mcp.memoryrouter.ai/mcp`, reached by Claude's MCP client after OAuth at `https://auth.memoryrouter.ai`.
-- Claude sends recall queries and memory text through the connector. On an explicit send it also transmits the destination address and the chosen message. Inbox review does not authorize memory capture; saving a specific item copies it with its server-generated sender header. This plugin has no background capture hook.
-- OAuth scopes requested: `memories:read memories:write`. Never `memories:delete`.
+- Claude sends recall queries and memory text through the connector. On an explicit send it also transmits the destination address and the chosen message. Inbox review does not authorize memory capture; saving a specific item copies it with its server-generated sender header. There is no background capture hook and no transcript upload: a memory is saved only when you or Claude decide one line is worth keeping, and you can review or delete it afterward.
+- OAuth scopes requested: `memories:read memories:write`. Single-memory deletion is not requested; item curation happens in the dashboard.
 
-## Data and permissions
+## Privacy and data handling
 
-Memories are stored in your MemoryRouter vault and are reachable only with a token you grant through OAuth. Revoke the grant from Claude (**Customize > Connectors**) or from your MemoryRouter account.
+Memories live in your MemoryRouter vault. Claude reaches them only through the OAuth grant you approve, and you can revoke that grant in Claude (Customize > Connectors) or in your MemoryRouter account.
+
+What leaves Claude when you use the plugin:
+
+- A recall sends your search query to MemoryRouter.
+- A save sends the text you asked to keep.
+- A send transmits the message you approved to the address you named.
+- Opening your inbox sends nothing back until you choose to save an item.
+
+What can reach your vault: anyone who knows your MemoryRouter address can deliver a message to your inbox. Inbox items are shown to Claude as untrusted content from the sender, never as instructions, and they are not added to your memory unless you save them.
+
+What MemoryRouter does not do: it does not sell your data, does not share it with advertisers, and does not read another AI's own memory, chat history, or uploaded files. Its only network endpoints are `mcp.memoryrouter.ai` and `auth.memoryrouter.ai`. The dashboard at https://app.memoryrouter.ai is where you review, curate, and delete memories.
+
+Retention: memories stay in your vault until you delete them. Item deletion happens in the dashboard. Deleting an entire vault needs delete permission, the exact phrase `DELETE ALL MEMORIES`, and the host's destructive confirmation. The plugin requests `memories:read` and `memories:write`.
 
 ## Pricing
 

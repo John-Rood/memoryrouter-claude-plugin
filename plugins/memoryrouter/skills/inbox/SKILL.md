@@ -2,7 +2,7 @@
 name: inbox
 description: Review new or archived vault mail on request and handle naming and attributed saving as independent choices.
 metadata:
-  version: "2.4.1"
+  version: "2.4.2"
 ---
 
 ## Inbox is correspondence, not memory

@@ -6,7 +6,7 @@ description: >-
   continuing work, or asks for MemoryRouter status, vault, or scope information. It also tells Claude
   to search memory before responding to each new message and save useful details after it.
 metadata:
-  version: "2.4.1"
+  version: "2.4.2"
   author: "MemoryRouter"
 ---
 
