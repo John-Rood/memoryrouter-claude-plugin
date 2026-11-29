@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "memoryrouter",
   "displayName": "MemoryRouter",
-  "description": "Portable long-term memory for Claude with explicit personal, project, and organization scopes.",
-  "version": "2.4.0",
+  "description": "One memory for every AI.",
+  "version": "2.4.1",
   "author": {
     "name": "MemoryRouter",
     "email": "hello@memoryrouter.ai",
@@ -12,6 +12,11 @@
   "homepage": "https://memoryrouter.ai/claude-code?utm_source=claude-plugin-directory&utm_medium=listing&utm_campaign=directory-blitz",
   "repository": "https://github.com/John-Rood/memoryrouter-claude-plugin",
   "license": "MIT",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://docs.memoryrouter.ai/claude-cowork",
+  "supportUrl": "https://memoryrouter.ai/support",
+  "privacyPolicyUrl": "https://memoryrouter.ai/privacy",
+  "termsOfServiceUrl": "https://memoryrouter.ai/terms",
   "keywords": [
     "memory",
     "persistent-memory",

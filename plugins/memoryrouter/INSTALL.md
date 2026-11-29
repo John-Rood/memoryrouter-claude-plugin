@@ -19,7 +19,7 @@ Run `/mcp`, select the MemoryRouter server, and complete OAuth in the browser. T
 
 ## Upgrade
 
-Install/upload the newer ZIP with the same plugin name. Organization manual marketplaces replace by plugin name; GitHub-synced marketplaces require a version bump and sync. Reconnect OAuth when changing read-only/read-write mode or when scopes change.
+Install/upload the newer ZIP with the same plugin name. Organization manual marketplaces replace by plugin name; GitHub-synced marketplaces require a version bump and sync. Reconnect OAuth when scopes change.
 
 After upgrading, run `/memoryrouter:memory-status`. Existing unscoped memories remain available only through explicit `--legacy` recall until migrated.
 

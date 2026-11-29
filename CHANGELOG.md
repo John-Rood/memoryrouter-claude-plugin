@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.4.1
+
+- Listing copy now matches MemoryRouter's plugin format across hosts: "One memory for every AI." with the shared description, example prompts, and capabilities.
+- The marketplace now carries one plugin, `memoryrouter`. The separate read-only plugin was removed.
+- Skills use "address" for the sharing identifier and call `my_address`. Older hosts that still list `my_ai_id`, or pass `vault_id` to `send_to_vault`, keep working.
+- `/remember` and the memory skill describe atomic saves: an explicit save is stored right away and returns its own memory ID.
+- `plugin.json` now sets the directory icon (blue hexagon) and documentation, support, privacy, and terms links.
+
 ## 2.4.0
 
 Hosted `store_memory` returns a durable memory ID for each explicit save when atomic storage is enabled. No Cowork configuration change is required.

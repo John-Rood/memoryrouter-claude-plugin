@@ -1,10 +1,32 @@
 ![MemoryRouter](assets/icon.png)
 
-# MemoryRouter for Claude
+# MemoryRouter
 
-Claude loses context across sessions and after compaction. MemoryRouter gives Claude one persistent memory vault that also works with ChatGPT, Cursor, Codex, and any MCP client, so decisions you save in one tool are there in the next. 14 days free, then $20 a month, cancel anytime.
+**One memory for every AI.**
 
-Portable long-term memory for Claude Cowork, claude.ai chat, and Claude Code through the hosted MemoryRouter MCP connector. This plugin bundles the connector plus explicit workflows for recall, capture, status, deletion, logical scope, and OAuth vault selection.
+Switch AIs without starting over. MemoryRouter gives ChatGPT, Claude, Muse, Grok Bot and every other AI one memory that belongs to you. Connect the AIs you use and take your story with you.
+
+Tell ChatGPT, "Remember that Dad wants one night on a sleeper train in Italy." Later, open Claude and ask, "What was the one thing Dad wanted to do on our trip?" The sleeper train. You never had to tell Claude.
+
+Your writing voice can travel the same way. So can the decision you made in Muse or the project brief you want Grok Bot to build from. Pick the AI for what you want to do next, not for what you've already told it.
+
+Install MemoryRouter and connect your first two AIs.
+
+What's the first thing you want them both to remember?
+
+## Try asking Claude
+
+- Show me the writing preferences I can take to ChatGPT.
+- Save my trip plans so I can pick them up in Muse.
+- Send the product details to Mary's AI so she can build the brief.
+
+## What you can do
+
+- Carry your preferences and memories from Claude to your other connected AIs
+- Continue a project using decisions you saved in another AI
+- Remember the details that matter for your next conversation
+- Choose and review what you take from Claude into your shared memory
+- Make something with your AI, then say, “Send this to John's AI.” John can pick up where you left off.
 
 ## Install
 
@@ -15,53 +37,50 @@ In Claude Code:
 /plugin install memoryrouter@memoryrouter
 ```
 
-Then run `/mcp` and complete MemoryRouter OAuth. The plugin connects to `https://mcp.memoryrouter.ai/mcp`.
+Then run `/mcp` and complete MemoryRouter OAuth. Sign in with GitHub or Google and choose the vault Claude should use. The plugin connects to `https://mcp.memoryrouter.ai/mcp`.
 
-## One-click flow
-
-1. Install and enable the plugin.
-2. Claude opens MemoryRouter OAuth. Sign in with GitHub or Google and choose a vault.
-3. Set a scope in the conversation: `/memoryrouter:memory-scope personal` or `/memoryrouter:memory-scope project <handle>`.
-4. Start with “Use MemoryRouter to show the profile I transferred from ChatGPT, then continue from there.” The bundled skill tells Claude to search MemoryRouter before responding to each new message and to save after every message worth knowing later. You can also ask directly, and saves are visible as they run.
+In Claude Cowork or claude.ai, add the plugin, enable it, complete MemoryRouter OAuth, and choose a vault.
 
 ## Commands
 
 | Command | Purpose |
 |---|---|
-| `/memoryrouter:memory-scope ...` | Set/show/clear the conversation-local personal/project/org handle |
+| `/memoryrouter:memory-scope ...` | Set, show, or clear the conversation-local personal, project, or org handle |
 | `/memoryrouter:recall <topic>` | Scoped recall with compact provenance |
-| `/memoryrouter:remember <fact>` | Scoped, concise write; refuses ambiguous or sensitive writes |
-| `/memoryrouter:memory-status` | Read-only connector/vault/scope/capability report |
+| `/memoryrouter:remember <fact>` | Save one concise memory right away and get its memory ID back; refuses ambiguous or sensitive writes |
+| `/memoryrouter:memory-status` | Read-only connection, vault, address, scope, and capability report |
 | `/memoryrouter:forget <topic>` | Dashboard guidance for one item; guarded full-vault deletion only on an explicit erase-all request |
-| `/memoryrouter:memory-vault show|switch` | Show vault info or guide OAuth reconnection |
+| `/memoryrouter:memory-vault show\|switch` | Show vault info or guide OAuth reconnection |
 | `/memoryrouter:memory-help` | Usage and limitations |
 | `/memoryrouter:connect` | Show your public address or name an authenticated address in this vault only |
-| `/memoryrouter:send` and `/memoryrouter:share` | Send the requested text directly to an ID or connect URL (`share` also supports a local name) |
-| `/memoryrouter:inbox` | Show every message as untrusted sender content and independently offer local naming and an attributed save |
+| `/memoryrouter:send` and `/memoryrouter:share` | Send the requested text to an address or connect URL (`share` also accepts a saved local name) |
+| `/memoryrouter:inbox` | Show every message as untrusted sender content and separately offer local naming and an attributed save |
 
-Claude namespaces plugin skills. In some Cowork UI versions, type `/` and select the skill by its readable title rather than typing the full name.
+Claude namespaces plugin skills. In some Cowork versions, type `/` and pick the skill by its readable title.
 
-## Permission model
+## How saving and recall work
 
-This plugin pins OAuth to `memories:read memories:write`. Use the separate `memoryrouter-readonly` plugin for least privilege. Do not install both at once.
-
-## Important platform limit
-
-The current MemoryRouter Cowork package installs no deterministic Claude Code-style prompt/stop/compaction capture hook. The model still chooses whether and when to call connector tools, so recall and saving are not guaranteed on every turn. The skill asks Claude to search before each new message and save after every message worth knowing later, defaulting to saving; saves are visible as they run, and credentials are never saved.
-
-The production MCP server supports `2026-07-28` `server/discover` plus handshake-era protocol versions. Its current catalog includes `search_memories`, `date_search_memories`, `inspect_memory`, `store_memory`, `memory_status`, `delete_memories`, `forget_all_memories`, the reflection tools, and the `search` compatibility alias, plus vault stats/recent resources. Deletion tools require the separate `memories:delete` scope, which this plugin does not request. The server has no native project handles. This package uses exact scope envelopes as behavioral filtering; strict isolation requires separate OAuth-selected vaults.
+The bundled skill asks Claude to search MemoryRouter before responding to each new message and to save useful details after it. Claude decides when to call memory tools, so recall and saving are not guaranteed on every turn. Ask Claude to check MemoryRouter when earlier context matters. An explicit save is stored right away and returns its own memory ID. You can review, curate, and delete individual memories in the dashboard at https://app.memoryrouter.ai.
 
 ## What this plugin runs, sends, and fetches
 
 - No hooks, scripts, binaries, or package installs. The plugin is one `.mcp.json` connector entry plus Markdown skills.
 - The only network endpoint is `https://mcp.memoryrouter.ai/mcp`, reached by Claude's MCP client after OAuth at `https://auth.memoryrouter.ai`.
-- Claude sends recall queries and memory text through the connector. On an explicit send it also transmits the destination and chosen message. Inbox review does not authorize memory capture; saving a specific item copies it with its server-generated sender header. This plugin has no background capture hook.
+- Claude sends recall queries and memory text through the connector. On an explicit send it also transmits the destination address and the chosen message. Inbox review does not authorize memory capture; saving a specific item copies it with its server-generated sender header. This plugin has no background capture hook.
 - OAuth scopes requested: `memories:read memories:write`. Never `memories:delete`.
+
+## Data and permissions
+
+Memories are stored in your MemoryRouter vault and are reachable only with a token you grant through OAuth. Revoke the grant from Claude (**Customize > Connectors**) or from your MemoryRouter account.
+
+## Pricing
+
+MemoryRouter is free for 14 days, then $20 a month. Cancel anytime. See https://memoryrouter.ai/pricing.
 
 ## Links
 
 - Website: https://memoryrouter.ai/claude-code
-- Docs: https://docs.memoryrouter.ai/mcp
+- Docs: https://docs.memoryrouter.ai/claude-cowork
 - Privacy: https://memoryrouter.ai/privacy
 - Terms: https://memoryrouter.ai/terms
 - Support: https://memoryrouter.ai/support or hello@memoryrouter.ai

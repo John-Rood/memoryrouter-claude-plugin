@@ -8,15 +8,15 @@ We acknowledge reports within 3 business days and keep you updated until the iss
 
 ## Scope
 
-- The plugin manifests, `.mcp.json` files, and skills in this repository
-- The hosted MemoryRouter MCP server and OAuth server these plugins connect to
+- The plugin manifest, `.mcp.json` file, and skills in this repository
+- The hosted MemoryRouter MCP server and OAuth server this plugin connects to
 
-## How the plugins handle data
+## How the plugin handles data
 
-- The plugins contain no hooks, scripts, binaries, or package installs. They are connector configuration plus Markdown skills.
+- The plugin contains no hooks, scripts, binaries, or package installs. It is connector configuration plus Markdown skills.
 - Authentication uses OAuth 2.1 with PKCE. No API key or token is stored in any file in this repository.
-- The `memoryrouter` plugin requests `memories:read memories:write`. The `memoryrouter-readonly` plugin requests `memories:read` only. Neither requests `memories:delete`.
-- Memories are sent only when the user asks Claude to remember something or approves the exact memory.
+- The `memoryrouter` plugin requests `memories:read memories:write`. It never requests `memories:delete`.
+- The bundled skill asks Claude to search the vault before responding and to save useful details after each message. Claude decides when to call these tools, and each save is a visible tool call. Mail is sent only on an explicit user request, to the address the user chose.
 
 More detail: https://memoryrouter.ai/security and https://memoryrouter.ai/privacy.
 
