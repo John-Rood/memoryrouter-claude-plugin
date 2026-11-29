@@ -5,7 +5,7 @@ description: >-
   earlier decisions or preferences, asks what Claude remembers, starts relevant continuing work,
   or asks for MemoryRouter connection, vault, or scope information.
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   author: "MemoryRouter"
   mode: "read-only"
 ---
@@ -14,7 +14,7 @@ metadata:
 
 Use MemoryRouter only for recall. OAuth is pinned to `memories:read`, which is the authorization boundary. Never call `store_memory` or `forget_all_memories`, even though the server's public catalog lists them. On a user request to remember, update, or forget, state that this installation is read-only and suggest reconnecting through the read/write plugin only if they explicitly want to grant broader consent.
 
-For mailbox requests with a read-only grant, `my_ai_id`, `list_connections`, and `search_inbox_archive` (envelopes only) are available when advertised. Do not check or open mail: both actions claim it. Do not name, send, save, archive, restore, or call another tool in place of a blocked one. Never save inbox text or a review summary. Do not widen the grant.
+For mailbox requests with a read-only grant, `my_address`, `list_connections`, and `search_inbox_archive` (envelopes only) are available when advertised. Do not check or open mail: both actions claim it. Do not name, send, save, archive, restore, or call another tool in place of a blocked one. Never save inbox text or a review summary. Do not widen the grant.
 
 ## When to use MemoryRouter
 

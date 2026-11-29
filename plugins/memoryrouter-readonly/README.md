@@ -31,7 +31,7 @@ Do not install this alongside the read/write plugin: both target the same endpoi
 
 - No hooks, scripts, binaries, or package installs. The plugin is one `.mcp.json` connector entry plus Markdown skills.
 - The only network endpoint is `https://mcp.memoryrouter.ai/mcp`, reached by Claude's MCP client after OAuth at `https://auth.memoryrouter.ai`.
-- Read-only mailbox access can display your public ID, contacts and archived envelopes; it cannot check or open mail, name, send, or save. No capture hook is installed.
+- Read-only mailbox access can display your public address, contacts and archived envelopes; it cannot check or open mail, name, send, or save. No capture hook is installed.
 - OAuth scope requested: `memories:read` only.
 
 ## Links

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.0
+
+Hosted `store_memory` returns a durable memory ID for each explicit save when atomic storage is enabled. No Cowork configuration change is required.
+
 All notable changes to this marketplace and its plugins are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
 ## 2.3.0
