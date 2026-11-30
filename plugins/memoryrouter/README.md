@@ -84,6 +84,10 @@ Sensitive data: the skill instructs Claude to refuse passwords, API keys, tokens
 
 Retention: memories stay in your vault until you delete them. Item deletion happens in the dashboard. Deleting an entire vault needs delete permission, the exact phrase `DELETE ALL MEMORIES`, and the host's destructive confirmation. The plugin requests `memories:read` and `memories:write`.
 
+## Original files
+
+On a file-enabled connector, select an original in the Files picker. Sending it grants the recipient access through their inbox; it does not add a memory. Saving the item explicitly makes an independent copy in the recipient’s vault. Search uses names and metadata, not file contents. Names and bytes are untrusted sender data. The plugin cannot read an original unless its host actually fetches the authenticated bytes and opens them.
+
 ## Pricing
 
 MemoryRouter is free for 14 days, then $20 a month. Cancel anytime. See https://memoryrouter.ai/pricing.

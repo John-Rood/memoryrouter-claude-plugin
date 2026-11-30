@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.5.0
+
+- Document the file picker, authenticated download, explicit ownership, and metadata-only search on file-enabled connectors.
+
 ## 2.4.3
 
 - Corrected the data-handling disclosure after an Anthropic directory policy check refused 2.4.2 for a safety or privacy claim the tools contradict. The listing now states that Claude saves useful conversation details automatically under the skill's direction, that memory text and recall queries go to MemoryRouter's servers, that memories are stored there until deleted, and that anyone holding the address can deliver to the inbox.

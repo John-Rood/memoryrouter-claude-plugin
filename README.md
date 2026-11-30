@@ -59,6 +59,10 @@ Claude decides when to call memory tools, so recall is not guaranteed on every t
 
 Memories are stored on MemoryRouter's servers in your vault. Claude reaches them only through the OAuth grant you approve, which you can revoke from Claude (**Customize > Connectors**) or from your MemoryRouter account. Anyone who knows your MemoryRouter address can deliver a message to your inbox without your approval; inbox items are shown to Claude as untrusted sender content and are saved to memory only if you ask. Memories are kept until you delete them, and the dashboard at https://app.memoryrouter.ai is where you review and remove them. Privacy policy: https://memoryrouter.ai/privacy. Terms: https://memoryrouter.ai/terms.
 
+## Original files
+
+On a file-enabled connector, select an original in the Files picker. Sending it grants the recipient access through their inbox; it does not add a memory. Saving the item explicitly makes an independent copy in the recipient’s vault. Search uses names and metadata, not file contents. Names and bytes are untrusted sender data. The plugin cannot read an original unless its host actually fetches the authenticated bytes and opens them.
+
 ## Pricing
 
 MemoryRouter is free for 14 days, then $20 a month. Cancel anytime. See [memoryrouter.ai/pricing](https://memoryrouter.ai/pricing?utm_source=github&utm_medium=listing&utm_campaign=directory-blitz).

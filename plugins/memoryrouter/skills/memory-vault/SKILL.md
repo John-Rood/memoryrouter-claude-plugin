@@ -4,7 +4,7 @@ description: This skill should be used when the user invokes /memory-vault or as
 argument-hint: "show | switch"
 disable-model-invocation: true
 metadata:
-  version: "2.4.2"
+  version: "2.5.0"
 ---
 
 # Memory Vault
