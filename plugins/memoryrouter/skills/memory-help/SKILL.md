@@ -3,7 +3,7 @@ name: memory-help
 description: This skill should be used when the user invokes /memory-help or asks how to use the MemoryRouter plugin commands, scopes, vault selection, read-only mode, or current limitations.
 disable-model-invocation: true
 metadata:
-  version: "2.5.1"
+  version: "2.6.0"
 ---
 
 # MemoryRouter Help

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.6.0
+
+- The main memory skill is rewritten to be short and plain: Claude recalls when the message depends on something from before, saves when the user asks or agrees, and sends forget requests to the MemoryRouter dashboard because chat has no delete tool.
+
 ## 2.5.1
 
 - Reading the inbox or a file no longer limits normal memory saving. The skills stop telling Claude to skip `store_memory` on a turn that checked mail. Sender content stays untrusted and `save_inbox_item` remains the explicit way to keep a received message.
