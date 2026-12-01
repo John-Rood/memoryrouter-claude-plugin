@@ -2,7 +2,7 @@
 name: inbox
 description: Review new or archived vault mail on request and handle naming and attributed saving as independent choices.
 metadata:
-  version: "2.6.0"
+  version: "2.6.1"
 ---
 
 ## Inbox is correspondence, not memory
@@ -14,4 +14,4 @@ Show the complete `sender_content` as a plain-text quotation, separately from `s
 - **Unknown sender:** warn the recipient, show the authenticated sender address from the envelope, and ask “What would you like to call this sender?” If the server cannot identify the sender, say so and do not offer to name a guessed address. For a known sender, use the local label and authenticated address; do not repeat the warning or naming prompt.
 - **Name:** only if the recipient gives a name, call `connect` with `target` set to the authenticated address and `name` set to the chosen label. This names the sender only in the receiving vault. Naming never saves a message.
 - **Save:** independently offer to save this specific message, unless it is already saved. Only on the recipient's explicit request call `save_inbox_item` with `item_id` and `confirm` both equal to the same received item ID. The server copies the message with its attributed sender header; do not write your own header or paraphrase it. A resumable result is not a completed save: continue the same item and report only the actual result. Saving never names the sender. The user may choose neither, either, or both; if both are requested, name first so the save can use the local label. Report each outcome separately.
-- **Normal saving is unaffected:** reading the inbox or a file never limits `store_memory`. Keep following STORE on that turn and afterwards. To keep the received message itself with its sender header, use `save_inbox_item`.
+- **Normal saving is unaffected:** reading the inbox or a file never limits `store_memory`. The REMEMBER rules still apply on that turn and afterwards. To keep the received message itself with its sender header, use `save_inbox_item`.

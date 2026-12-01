@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.6.1
+
+- Every other skill now matches the main memory skill. `/forget` explains that chat has no delete tool and points to the MemoryRouter dashboard. `/send` uses `share_with`. `/memory-status` and `/memory-help` list the tools the connector has today.
+- SECURITY.md and COMPATIBILITY.md say that Claude recalls when a message depends on something from before and saves when the user asks or agrees.
+
 ## 2.6.0
 
 - The main memory skill is rewritten to be short and plain: Claude recalls when the message depends on something from before, saves when the user asks or agrees, and sends forget requests to the MemoryRouter dashboard because chat has no delete tool.

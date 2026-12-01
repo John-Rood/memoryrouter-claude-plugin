@@ -5,7 +5,7 @@ description: >-
   asks Claude to remember or recall something, or asks to check, send or open MemoryRouter mail
   and files.
 metadata:
-  version: "2.6.0"
+  version: "2.6.1"
   author: "MemoryRouter"
 ---
 

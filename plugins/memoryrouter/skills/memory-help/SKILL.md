@@ -3,7 +3,7 @@ name: memory-help
 description: This skill should be used when the user invokes /memory-help or asks how to use the MemoryRouter plugin commands, scopes, vault selection, read-only mode, or current limitations.
 disable-model-invocation: true
 metadata:
-  version: "2.6.0"
+  version: "2.6.1"
 ---
 
 # MemoryRouter Help
@@ -15,7 +15,7 @@ Show this concise command guide:
 - `/memoryrouter:send`, `/memoryrouter:share`, `/memoryrouter:connect`, `/memoryrouter:inbox`: send to an address or local name, manage a private name, or review incoming mail. Naming and saving mail are separate and optional.
 - `/memoryrouter:remember <durable fact or decision>`
 - `/memoryrouter:memory-status`
-- `/memoryrouter:forget <topic or real memory id>`
+- `/memoryrouter:forget <topic>`: explains that deletion happens in the dashboard
 - `/memoryrouter:memory-vault show|switch`
 
-Explain that Cowork memory behavior is model-directed and this MemoryRouter package installs no deterministic capture hook. Writes require an explicit user request or approval, an explicit scope, and `memories:write`. The current server supports modern `server/discover`, search, store, status, resources, and separately authorized full-vault deletion; it does not expose per-memory deletion or hard project isolation, so item curation uses the dashboard and strict isolation uses separate vaults.
+Explain that Cowork memory behavior is model-directed and this MemoryRouter package installs no deterministic capture hook. Claude recalls when a message depends on something from before, and saves when the user asks or says yes to an offer. Writes need `memories:write`. The current server supports modern `server/discover`, search, store, status and resources. It has no delete tool and no hard project isolation, so deletion uses the dashboard and strict isolation uses separate vaults.
