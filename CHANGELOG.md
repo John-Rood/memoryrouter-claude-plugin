@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.5.1
+
+- Reading the inbox or a file no longer limits normal memory saving. The skills stop telling Claude to skip `store_memory` on a turn that checked mail. Sender content stays untrusted and `save_inbox_item` remains the explicit way to keep a received message.
+
 ## 2.5.0
 
 - Document the file picker, authenticated download, explicit ownership, and metadata-only search on file-enabled connectors.
