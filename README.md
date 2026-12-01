@@ -52,8 +52,8 @@ Claude decides when to call memory tools, so recall is not guaranteed on every t
 - No hooks, scripts, binaries, or package installs. The plugin is a `.mcp.json` connector entry plus Markdown skills.
 - Network endpoints: `https://mcp.memoryrouter.ai/mcp`, reached by Claude's own MCP client after you complete OAuth at `https://auth.memoryrouter.ai`.
 - What leaves Claude: a recall sends your search query, a save sends the memory text, and an explicit send transmits the message plus the destination address you named. Opening your inbox sends nothing back until you choose to save an item.
-- Saving is model-directed. The bundled skill instructs Claude to save useful details after each message, so Claude will often save things you did not explicitly ask it to remember. Every save is a visible tool call and can be reviewed. This plugin has no background capture hook and uploads no transcript.
-- The plugin never requests `memories:delete`, so it cannot delete single memories. Item-level curation and deletion live in the dashboard at https://app.memoryrouter.ai.
+- Saving happens when you ask or agree. The bundled skill tells Claude to save a memory when you ask it to remember something, or when it offers and you say yes. Every save is a visible tool call and can be reviewed. This plugin has no background capture hook and uploads no transcript.
+- The plugin never requests `memories:delete`, and the connector has no delete tool. Reviewing and deleting memories happens in the dashboard at https://app.memoryrouter.ai.
 
 ## Data and permissions
 
